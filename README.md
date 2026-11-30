@@ -1,4 +1,4 @@
-﻿# SETT Memory Cleaner ⚡
+﻿# ⚡ SETT Memory Cleaner 
 
 Portable RAM optimizer. Uses **native Windows APIs** to safely clear memory. Dark UI, single executable, no installation required.
 
