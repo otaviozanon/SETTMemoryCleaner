@@ -995,10 +995,13 @@ namespace SETTMemoryCleaner
                 {
                     IsBusy = true;
 
-                    App.RunOnStartup(value);
-
-                    Settings.RunOnStartup = value;
-                    Settings.Save();
+                    if (App.RunOnStartup(value))
+                    {
+                        Settings.RunOnStartup = value;
+                        Settings.Save();
+                    }
+                    else
+                        NotificationService.Notify(Localizer.Strings.ErrorRunOnStartup, Localizer.Strings.Error, icon: Enums.Icon.Notification.Error);
 
                     RaisePropertyChanged();
                 }

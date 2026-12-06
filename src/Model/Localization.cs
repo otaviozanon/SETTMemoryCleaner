@@ -16,7 +16,7 @@ namespace SETTMemoryCleaner
         private string _background;
         private string _close, _closeAfterOptimization, _closeToTheNotificationArea, _collapse, _combinedPageList, _createStartMenuShortcut;
         private string _dangerLevel;
-        private string _error, _errorAdminPrivilegeRequired, _errorCanNotSaveLog, _errorMemoryAreaOptimizationNotSupported, _errorResetCommand, _everyHour, _exit, _expand;
+        private string _error, _errorAdminPrivilegeRequired, _errorCanNotSaveLog, _errorMemoryAreaOptimizationNotSupported, _errorResetCommand, _errorRunOnStartup, _everyHour, _exit, _expand;
         private string _free;
         private string _garbageCollector;
         private string _help, _hotkeyIsInUseByOperatingSystem;
@@ -162,6 +162,13 @@ namespace SETTMemoryCleaner
         {
             get { return _errorResetCommand; }
             private set { _errorResetCommand = value.Capitalize(); }
+        }
+
+        [DataMember]
+        public string ErrorRunOnStartup
+        {
+            get { return _errorRunOnStartup; }
+            private set { _errorRunOnStartup = value.Capitalize(); }
         }
 
         [DataMember]

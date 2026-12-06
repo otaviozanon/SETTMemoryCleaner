@@ -17,6 +17,7 @@
   "ErrorCanNotSaveLog": "não é possível salvar o log: {0} ({1})",
   "ErrorMemoryAreaOptimizationNotSupported": "a otimização da área de memória {0} não é suportada nesta versão do sistema operacional",
   "ErrorResetCommand": "falha ao redefinir: {0}",
+  "ErrorRunOnStartup": "falha ao atualizar a tarefa de execução na inicialização, veja o log para detalhes",
   "EveryHour": "a cada {0}h",
   "Exit": "sair",
   "Expand": "expandir",

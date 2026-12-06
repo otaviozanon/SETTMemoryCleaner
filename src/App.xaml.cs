@@ -497,7 +497,8 @@ namespace SETTMemoryCleaner
         /// Runs the app on startup
         /// </summary>
         /// <param name="enable">if set to <c>true</c> [enable].</param>
-        public static void RunOnStartup(bool enable)
+        /// <returns><c>true</c> if the startup task was updated; otherwise, <c>false</c>.</returns>
+        public static bool RunOnStartup(bool enable)
         {
             try
             {
@@ -565,10 +566,14 @@ namespace SETTMemoryCleaner
                 {
                     DeleteScheduledTask(Constants.App.Title);
                 }
+
+                return true;
             }
             catch (Exception e)
             {
                 Logger.Error(string.Format(Localizer.Culture, "An error occurred while managing the scheduled task for app startup. Error: {0}", e.GetMessage()));
+
+                return false;
             }
         }
 
@@ -633,13 +638,15 @@ namespace SETTMemoryCleaner
 
                 rootFolder.GetType().InvokeMember("DeleteTask", BindingFlags.InvokeMethod, null, rootFolder, new object[] { taskName, 0 });
             }
-            catch (COMException)
+            catch (COMException ex)
             {
-                // Task does not exist - nothing to delete
+                // Task does not exist - nothing to delete; any other failure must reach the caller
+                if (ex.HResult != unchecked((int)0x80070002)) // HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)
+                    throw;
             }
             catch (TargetInvocationException ex)
             {
-                if (!(ex.InnerException is COMException))
+                if (!(ex.InnerException is COMException) || ex.InnerException.HResult != unchecked((int)0x80070002))
                     throw;
 
                 // Task does not exist - nothing to delete

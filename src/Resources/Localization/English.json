@@ -17,6 +17,7 @@
   "ErrorCanNotSaveLog": "cannot save the log: {0} ({1})",
   "ErrorMemoryAreaOptimizationNotSupported": "the memory area {0} optimization is not supported on this version of the operating system",
   "ErrorResetCommand": "reset failed: {0}",
+  "ErrorRunOnStartup": "failed to update the run on startup task, see the log for details",
   "EveryHour": "every {0}h",
   "Exit": "exit",
   "Expand": "expand",
